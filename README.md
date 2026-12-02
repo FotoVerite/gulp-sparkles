@@ -23,11 +23,11 @@ import sparkles from "sparkles";
 
 const emitter = sparkles();
 
-sparkles.on("my-event", function (evt) {
+emitter.on("my-event", function (evt) {
   console.log("my-event handled", evt);
 });
 
-sparkles.emit("my-event", { my: "event" });
+emitter.emit("my-event", { my: "event" });
 ```
 
 ## API
