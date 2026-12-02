@@ -79,7 +79,6 @@ describe("exists()", function () {
 });
 
 describe("namespace", function () {
-
   beforeEach(function () {
     global[storeSymbol] = {};
   });
