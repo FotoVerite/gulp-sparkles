@@ -10,6 +10,7 @@ function getStore() {
     Object.defineProperty(global, sparklesNamespace, {
       value: {},
       enumerable: false,
+      configurable: true,
     });
     store = global[sparklesNamespace];
   }
