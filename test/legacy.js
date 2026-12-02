@@ -84,7 +84,8 @@ describe("legacy: namespace", function () {
   var defaultNamespace = "default";
 
   beforeEach(function () {
-    global[storeNamespace] = {};
+    delete global[storeNamespace][defaultNamespace];
+    delete global[storeNamespace].customNamespace;
   });
 
   afterEach(function () {
