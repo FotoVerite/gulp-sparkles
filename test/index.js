@@ -4,47 +4,49 @@ import { EventEmitter } from "node:events";
 
 import sparkles, { exists } from "../index.js";
 
+var storeSymbol = Symbol.for("sparkles:store");
+var namespaceSymbol = Symbol.for("sparkles:namespace");
+
 describe("sparkles()", function () {
+  var ee;
+
+  afterEach(function () {
+    ee.remove();
+    delete global[storeSymbol];
+  });
+
   describe("behavior on global", function () {
-    var ee;
-    var storeSymbol = Symbol.for("sparkles:store");
-    var namespaceSymbol = Symbol.for("sparkles:namespace");
-
-    beforeEach(function () {
-      ee = sparkles();
-    });
-
-    afterEach(function () {
-      ee.remove();
-    });
-
     it("will attach the sparkles store namespace to global", function () {
+      ee = sparkles();
       assert.ok(global[storeSymbol]);
     });
 
     it("will attach an event emitter to the sparkles store default namespace", function () {
+      ee = sparkles();
       assert.ok(global[storeSymbol][namespaceSymbol] instanceof EventEmitter);
     });
 
     it("removes the event emitter from the store when remove is called", function () {
+      ee = sparkles();
       ee.on("test", function () {});
       ee.remove();
       assert.strictEqual(global[storeSymbol][namespaceSymbol], undefined);
     });
 
     it("does not show up when enumerating the global object", function () {
+      ee = sparkles();
       assert.strictEqual(Object.keys(global).includes(storeSymbol), false);
     });
   });
 
   it("should get the default emitter if namespace is not specified", function () {
-    var ee = sparkles();
+    ee = sparkles();
     assert.ok(ee instanceof EventEmitter);
     assert.strictEqual(sparkles(), ee);
   });
 
   it("should get an emitter for a specified namespace", function () {
-    var ee = sparkles("ns1");
+    ee = sparkles("ns1");
     assert.ok(ee instanceof EventEmitter);
 
     assert.notStrictEqual(sparkles(), ee);
@@ -77,8 +79,6 @@ describe("exists()", function () {
 });
 
 describe("namespace", function () {
-  var storeSymbol = Symbol.for("sparkles:store");
-  var namespaceSymbol = Symbol.for("sparkles:namespace");
 
   beforeEach(function () {
     global[storeSymbol] = {};
